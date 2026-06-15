@@ -19,7 +19,6 @@ EMS/
 ## Backend Setup
 
 ```bash
-cd backend
 dotnet restore
 ```
 
@@ -38,7 +37,6 @@ Use `Server=(localdb)\\MSSQLLocalDB;...` if you're using LocalDB.
 ### 2. Create and apply migrations
 
 ```bash
-dotnet ef migrations add InitialCreate
 dotnet ef database update
 ```
 
