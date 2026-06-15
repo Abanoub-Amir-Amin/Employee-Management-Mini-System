@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management System</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================================================
+       WELCOME PAGE
+       Shown first. User picks Employees or Departments.
+  ================================================= -->
+  <div id="welcome-page">
+    <div class="welcome-box">
+      <i class="bi bi-building-fill-gear welcome-icon"></i>
+      <h1>Employee Management System</h1>
+      <p>Choose a module to get started</p>
+
+      <div class="welcome-cards">
+
+        <!-- Employees Card -->
+        <div class="welcome-card" onclick="showPage('employees-page')">
+          <i class="bi bi-people-fill"></i>
+          <h3>Employees</h3>
+          <p>Add, edit, delete and search employees</p>
+        </div>
+
+        <!-- Departments Card -->
+        <div class="welcome-card" onclick="showPage('departments-page')">
+          <i class="bi bi-diagram-3-fill"></i>
+          <h3>Departments</h3>
+          <p>Add, edit and delete departments</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================
+       EMPLOYEES PAGE
+  ================================================= -->
+  <div id="employees-page" class="hidden">
+
+    <!-- Top Navigation Bar -->
+    <nav class="topbar">
+      <span class="topbar-title"><i class="bi bi-people-fill"></i> Employees</span>
+      <div class="topbar-actions">
+        <button class="btn btn-outline-secondary btn-sm" onclick="showPage('departments-page')">
+          <i class="bi bi-diagram-3"></i> Departments
+        </button>
+        <button class="btn btn-outline-secondary btn-sm" onclick="showPage('welcome-page')">
+          <i class="bi bi-house"></i> Home
+        </button>
+      </div>
+    </nav>
+
+    <div class="page-content">
+
+      <!-- Toolbar: Search + Add Button -->
+      <div class="toolbar">
+        <div class="search-group">
+          <input
+            type="text"
+            id="emp-search-name"
+            class="form-control"
+            placeholder="Search by name…"
+            oninput="filterEmployees()"
+          />
+          <select id="emp-search-dept" class="form-select" onchange="filterEmployees()">
+            <option value="">All Departments</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="openEmployeeModal()">
+          <i class="bi bi-plus-lg"></i> Add Employee
+        </button>
+      </div>
+
+      <!-- Employees Table -->
+      <div class="table-wrapper">
+        <table class="table table-bordered table-hover align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Department</th>
+              <th>Job Title</th>
+              <th>Hire Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="emp-tbody">
+            <!-- Rows injected by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================
+       DEPARTMENTS PAGE
+  ================================================= -->
+  <div id="departments-page" class="hidden">
+
+    <!-- Top Navigation Bar -->
+    <nav class="topbar">
+      <span class="topbar-title"><i class="bi bi-diagram-3-fill"></i> Departments</span>
+      <div class="topbar-actions">
+        <button class="btn btn-outline-secondary btn-sm" onclick="showPage('employees-page')">
+          <i class="bi bi-people"></i> Employees
+        </button>
+        <button class="btn btn-outline-secondary btn-sm" onclick="showPage('welcome-page')">
+          <i class="bi bi-house"></i> Home
+        </button>
+      </div>
+    </nav>
+
+    <div class="page-content">
+
+      <!-- Toolbar: Search + Add Button -->
+      <div class="toolbar">
+        <input
+          type="text"
+          id="dept-search"
+          class="form-control"
+          placeholder="Search departments…"
+          oninput="filterDepartments()"
+          style="max-width: 300px;"
+        />
+        <button class="btn btn-primary" onclick="openDeptModal()">
+          <i class="bi bi-plus-lg"></i> Add Department
+        </button>
+      </div>
+
+      <!-- Departments Table -->
+      <div class="table-wrapper">
+        <table class="table table-bordered table-hover align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Department Name</th>
+              <th>Description</th>
+              <th>Employees</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="dept-tbody">
+            <!-- Rows injected by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================
+       EMPLOYEE MODAL  (Create & Edit)
+  ================================================= -->
+  <div class="modal fade" id="emp-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="emp-modal-title">Add Employee</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Hidden field holds the ID when editing -->
+          <input type="hidden" id="emp-id" />
+
+          <div class="mb-3">
+            <label class="form-label">Full Name <span class="required">*</span></label>
+            <input type="text" id="emp-fullname" class="form-control" placeholder="e.g. John Smith" />
+            <div class="invalid-feedback" id="err-fullname">Full name is required.</div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Email <span class="required">*</span></label>
+              <input type="email" id="emp-email" class="form-control" placeholder="john@company.com" />
+              <div class="invalid-feedback" id="err-email">A valid email is required.</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Mobile Number <span class="required">*</span></label>
+              <input type="tel" id="emp-mobile" class="form-control" placeholder="+20 1XX XXXXXXX" />
+              <div class="invalid-feedback" id="err-mobile">Mobile number is required.</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Department <span class="required">*</span></label>
+              <select id="emp-dept" class="form-select">
+                <option value="">— Select Department —</option>
+              </select>
+              <div class="invalid-feedback" id="err-dept">Please select a department.</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Job Title <span class="required">*</span></label>
+              <input type="text" id="emp-jobtitle" class="form-control" placeholder="e.g. Software Engineer" />
+              <div class="invalid-feedback" id="err-jobtitle">Job title is required.</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Hire Date <span class="required">*</span></label>
+              <input type="date" id="emp-hiredate" class="form-control" />
+              <div class="invalid-feedback" id="err-hiredate">Hire date is required.</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Status</label>
+              <select id="emp-isactive" class="form-select">
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveEmployee()">
+            <i class="bi bi-check2"></i> <span id="emp-save-label">Save Employee</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================
+       DEPARTMENT MODAL  (Create & Edit)
+  ================================================= -->
+  <div class="modal fade" id="dept-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="dept-modal-title">Add Department</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <input type="hidden" id="dept-id" />
+
+          <div class="mb-3">
+            <label class="form-label">Department Name <span class="required">*</span></label>
+            <input type="text" id="dept-name" class="form-control" placeholder="e.g. Engineering" />
+            <div class="invalid-feedback" id="err-dept-name">Department name is required.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea id="dept-desc" class="form-control" rows="3" placeholder="Brief description…"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveDepartment()">
+            <i class="bi bi-check2"></i> <span id="dept-save-label">Save Department</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================
+       DELETE CONFIRMATION MODAL
+  ================================================= -->
+  <div class="modal fade" id="confirm-modal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content text-center p-3">
+        <div class="confirm-icon">🗑️</div>
+        <h5 id="confirm-title">Delete Record</h5>
+        <p id="confirm-msg" class="text-muted small">This action cannot be undone.</p>
+        <div class="d-flex gap-2 justify-content-center mt-2">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-danger btn-sm" id="confirm-ok-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================
+       TOAST NOTIFICATION
+  ================================================= -->
+  <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="app-toast" class="toast align-items-center text-white border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toast-msg"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="app.js"></script>
+
+</body>
+</html>

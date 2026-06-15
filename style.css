@@ -1,0 +1,345 @@
+/* ================================================
+   GLOBAL RESET & BASE
+================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: #f3f6fc;
+  color: #1e293b;
+}
+
+/* Utility: hide a page/section */
+.hidden {
+  display: none !important;
+}
+
+
+/* ================================================
+   WELCOME PAGE
+================================================= */
+#welcome-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a2236, #1e3a5f);
+  padding: 2rem;
+}
+
+.welcome-box {
+  text-align: center;
+  color: #ffffff;
+  max-width: 600px;
+  width: 100%;
+}
+
+.welcome-icon {
+  font-size: 3.5rem;
+  color: #3b82f6;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.welcome-box h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.welcome-box p {
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+/* The two module cards side by side */
+.welcome-cards {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.welcome-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 2rem 2.5rem;
+  min-width: 200px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  color: #ffffff;
+}
+
+.welcome-card:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
+  transform: translateY(-4px);
+}
+
+.welcome-card i {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #3b82f6;
+}
+
+.welcome-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.welcome-card p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+
+/* ================================================
+   TOP NAVIGATION BAR  (shared by both pages)
+================================================= */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1a2236;
+  color: #ffffff;
+  padding: 0 1.5rem;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Make topbar buttons white-outlined */
+.topbar-actions .btn {
+  color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.topbar-actions .btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+
+/* ================================================
+   PAGE CONTENT AREA
+================================================= */
+.page-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+
+/* ================================================
+   TOOLBAR  (search inputs + add button)
+================================================= */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* Group of search inputs next to each other */
+.search-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.search-group .form-control,
+.search-group .form-select {
+  width: 200px;
+}
+
+
+/* ================================================
+   TABLE
+================================================= */
+.table-wrapper {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  overflow-x: auto;        /* horizontal scroll on small screens */
+}
+
+/* Remove Bootstrap table bottom margin */
+.table-wrapper .table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background-color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.table tbody td {
+  font-size: 0.875rem;
+  color: #334155;
+  vertical-align: middle;
+}
+
+/* Empty state row */
+.empty-row td {
+  text-align: center;
+  padding: 2.5rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+
+/* ================================================
+   STATUS BADGES
+================================================= */
+.badge-active {
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge-inactive {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge-dept {
+  background-color: #ede9fe;
+  color: #6d28d9;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+
+/* ================================================
+   ACTION BUTTONS  (Edit / Delete in table rows)
+================================================= */
+.btn-edit {
+  background-color: #eff6ff;
+  color: #2563eb;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-edit:hover {
+  background-color: #dbeafe;
+}
+
+.btn-delete {
+  background-color: #fff1f2;
+  color: #e11d48;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: background 0.15s;
+}
+
+.btn-delete:hover {
+  background-color: #ffe4e6;
+}
+
+
+/* ================================================
+   MODALS
+================================================= */
+/* Required field asterisk */
+.required {
+  color: #e11d48;
+}
+
+/* Show Bootstrap's .invalid-feedback without needing .was-validated */
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: #e11d48;
+}
+
+.invalid-feedback.visible {
+  display: block;
+  color: #e11d48;
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+}
+
+/* Delete confirm modal icon */
+.confirm-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+
+/* ================================================
+   RESPONSIVE  (mobile)
+================================================= */
+@media (max-width: 576px) {
+  .welcome-box h1 {
+    font-size: 1.5rem;
+  }
+
+  .welcome-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .welcome-card {
+    min-width: 260px;
+  }
+
+  .search-group .form-control,
+  .search-group .form-select {
+    width: 140px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
